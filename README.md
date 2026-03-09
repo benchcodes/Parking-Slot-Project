@@ -1,21 +1,28 @@
-# 🚗 Parking Project
+🚗 Parking Slot Web Application
 
-A simple **Parking Slot Web Application** built using **HTML, CSS, and JavaScript**.  
-This project simulates a parking management system where users can book, view, and manage parking slots.
+A simple Parking Slot Management Web Application built using React and Tailwind CSS.
+This project simulates a parking system where users can view and manage parking slots through an interactive web interface.
 
----
+📌 Features
 
-## 📌 Features
-- 🅿️ Reserve and manage parking slots  
-- 📋 Display available and occupied slots  
-- 🎨 Responsive UI with HTML and CSS  
-- ⚡ Interactive logic using JavaScript  
+🅿️ Reserve parking slots
 
----
+📋 Display available and occupied slots
 
-## 🛠️ Technologies Used
-- **HTML5**  
-- **CSS3**  
-- **JavaScript (Vanilla JS)**  
-- **VS Code** (as the IDE)  
+⚡ Interactive UI powered by React state management
 
+🎨 Responsive design using Tailwind CSS
+
+🧩 Component-based architecture for better code organization
+
+🛠️ Technologies Used
+
+React – Frontend library for building the user interface
+
+Tailwind CSS – Utility-first CSS framework for styling
+
+JavaScript (ES6+) – Application logic
+
+Vite – Fast development build tool
+
+VS Code – Development environment
