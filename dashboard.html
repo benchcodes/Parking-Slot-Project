@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkHub • Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="auth.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b15;
+      --panel: #18233a;
+      --panel-2: #1b2841;
+      --panel-3: #23324e;
+      --line: rgba(148, 163, 184, 0.16);
+      --text: #eaf1fb;
+      --muted: #9fb0ca;
+      --blue: #19b6e3;
+      --blue-2: #1e7dff;
+      --green: #20d08b;
+      --orange: #f59e0b;
+      --sidebar: #0d1322;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(25, 182, 227, 0.18), transparent 22%),
+        linear-gradient(180deg, #060b15 0%, #070b15 100%);
+      color: var(--text);
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #0c1322 0%, #0a111d 100%);
+      border-right: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 1.3rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .sidebar-brand {
+      padding: 0.6rem 0.75rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #6dc4ff;
+      letter-spacing: 0.01em;
+    }
+
+    .nav {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.4rem;
+    }
+
+    .nav-item {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      background: transparent;
+      color: #dfe8f6;
+      font: 600 1rem 'Montserrat', sans-serif;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.18s, color 0.18s;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, #0c79ef, #159ec5);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(12, 121, 239, 0.28);
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(2px);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      color: #d8e4f3;
+      font: 600 0.98rem 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .main {
+      padding: 1.2rem 1.35rem 1.35rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem 0.45rem 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .topbar-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #5cb8ff;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f4f8fd;
+      font-weight: 700;
+    }
+
+    .action-pill {
+      width: auto;
+      min-width: 84px;
+      padding: 0 0.9rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .avatar {
+      background: linear-gradient(135deg, #1e7dff, #19b6e3);
+      border: 0;
+    }
+
+    .content {
+      padding: 1.2rem 0.1rem 0;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .welcome {
+      border-radius: 18px;
+      padding: 1.6rem 1.75rem;
+      background: linear-gradient(90deg, #1267f3 0%, #159ec5 100%);
+      box-shadow: 0 18px 36px rgba(17, 102, 243, 0.16);
+    }
+
+    .welcome h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .welcome p {
+      margin: 0.65rem 0 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card,
+    .panel {
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(31, 43, 68, 0.98), rgba(24, 35, 58, 0.98));
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .stat-card {
+      padding: 1.3rem 1.25rem 1.2rem;
+      min-height: 150px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.05;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1.12fr 0.98fr;
+      gap: 1rem;
+    }
+
+    .panel {
+      padding: 1.35rem 1.35rem 1.25rem;
+      min-height: 370px;
+    }
+
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .chart-wrap {
+      height: 290px;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: conic-gradient(#18bddc 0 48%, #f4f7fb 48% 49%, #121a2d 49% 100%);
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .donut::after {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      background: #18233a;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .bars {
+      height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.95rem;
+      padding: 0.5rem 0.25rem 0.15rem;
+    }
+
+    .bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 72px;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, #19b6e3 0%, #16c7e8 100%);
+      box-shadow: 0 8px 18px rgba(25, 182, 227, 0.18);
+    }
+
+    .bar-label {
+      color: #8ea1bc;
+      font-size: 0.9rem;
+    }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1200px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .main {
+        padding: 1rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome,
+      .panel,
+      .stat-card {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .topbar-title {
+        font-size: 1.45rem;
+      }
+
+      .topbar-actions {
+        gap: 0.6rem;
+      }
+
+      .nav {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-brand">ParkHub</div>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-item active" type="button">Dashboard</button>
+        <button class="nav-item" type="button">Parking Layout</button>
+        <button class="nav-item" type="button">Search & Reserve</button>
+        <button class="nav-item" type="button">My Profile</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" type="button" onclick="ParkHubAuth.logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">ParkHub</div>
+        <div class="topbar-actions" aria-label="Account actions">
+          <div class="action-pill" title="Notifications">Notifications</div>
+          <div class="action-pill" title="Settings">Settings</div>
+          <div class="avatar" title="User">U</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome">
+          <h1>Welcome back, John!</h1>
+          <p>Your parking status: Active reservation in Level 2</p>
+        </div>
+
+        <section class="stats" aria-label="Parking summary">
+          <article class="stat-card">
+            <div class="stat-label">Total Spots</div>
+            <div class="stat-value">350</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">Available Now</div>
+            <div class="stat-value">152</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">Avg. Wait Time</div>
+            <div class="stat-value">4 min</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">Current Rate</div>
+            <div class="stat-value">$6/hr</div>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel">
+            <h2>Parking Availability</h2>
+            <div class="chart-wrap">
+              <div class="donut" aria-label="Parking availability chart"></div>
+            </div>
+            <div class="legend">
+              <span>Occupied</span>
+              <span>Available</span>
+              <span>Buffer</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h2>Pricing Trend</h2>
+            <div class="bars" aria-label="Pricing trend chart">
+              <div class="bar-group"><div class="bar" style="height: 20%;"></div></div>
+              <div class="bar-group"><div class="bar" style="height: 50%;"></div></div>
+              <div class="bar-group"><div class="bar" style="height: 80%;"></div></div>
+              <div class="bar-group"><div class="bar" style="height: 60%;"></div></div>
+              <div class="bar-group"><div class="bar" style="height: 40%;"></div></div>
+              <div class="bar-group"><div class="bar" style="height: 20%;"></div></div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
